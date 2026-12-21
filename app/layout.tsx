@@ -10,6 +10,7 @@ const inter = Inter({
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
+  weight: "700",
 });
 
 const jetBrainsMono = JetBrains_Mono({
