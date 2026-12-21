@@ -15,7 +15,7 @@ export function LinkPill(props: LinkPillProps) {
     <>
       <Image
         src={props.icon}
-        alt={props.label}
+        alt=""
         draggable={false}
         loading="eager"
         width={20}
