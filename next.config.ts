@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
+export default {
   cacheComponents: true,
   partialPrefetching: true,
   agentRules: false,
+  allowedDevOrigins: ["192.168.*.*"],
   experimental: {
     agentFeedback: false,
     agentUpgrade: false,
@@ -16,6 +17,4 @@ const nextConfig: NextConfig = {
       },
     },
   },
-};
-
-export default nextConfig;
+} as NextConfig;
