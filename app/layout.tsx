@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
+import { TopbarButton } from "@/app/components/TopbarButton";
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -28,7 +29,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${fraunces.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full">
+        <div className="flex min-h-screen flex-col items-center px-4">
+          <div className="flex w-[min(100%,calc(18rem+22vw),52rem)] flex-1 flex-col">
+            <nav className="flex items-center justify-center gap-8 px-12 py-5 text-sm text-neutral-400">
+              <TopbarButton href="/" label="Home" />
+              <TopbarButton href="/projects" label="Projects" />
+              <TopbarButton href="/gallery" label="Gallery" />
+            </nav>
+            <main className="flex flex-1 flex-col">{children}</main>
+          </div>
+        </div>
+      </body>
     </html>
   );
 }
