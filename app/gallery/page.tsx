@@ -12,7 +12,7 @@ export default function Gallery() {
           <p className="text-center text-neutral-300">Check back later!</p>
         </div>
       ) : (
-        <div className="mt-10 columns-2 gap-4">
+        <div className="mt-10 columns-1 gap-4 sm:columns-2">
           {galleryItems.map((item, index) => (
             <Link
               className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl bg-white/5 align-top focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
