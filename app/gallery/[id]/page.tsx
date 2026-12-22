@@ -1,6 +1,7 @@
 import { galleryItems } from "@/app/gallery/items";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 type GalleryPhotoProps = {
@@ -43,9 +44,11 @@ async function GalleryPhotoContent(props: GalleryPhotoProps) {
     notFound();
   }
 
-  const details = [item.dateTime, item.location, item.camera].filter(
-    (value): value is string => Boolean(value),
-  );
+  const details = [
+    item.dateTime ? { icon: "/icons/calendar.svg", label: item.dateTime } : null,
+    item.location ? { icon: "/icons/location.svg", label: item.location } : null,
+    item.camera ? { icon: "/icons/camera.svg", label: item.camera } : null,
+  ].filter((detail): detail is { icon: string; label: string } => detail !== null);
 
   return (
     <div className="flex flex-1 flex-col px-6 pt-12 pb-16">
@@ -57,11 +60,16 @@ async function GalleryPhotoContent(props: GalleryPhotoProps) {
       </Link>
 
       <div className="mt-4 flex flex-1 flex-col items-center">
-        <img
-          className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
-          decoding="async"
+        <Image
+          className="max-h-[72vh] max-w-full rounded-xl object-contain"
+          style={{ width: "auto", height: "auto" }}
           src={item.src}
           alt={item.title ?? "Photo"}
+          width={0}
+          height={0}
+          sizes="100vw"
+          priority
+          unoptimized
         />
 
         {(item.title || details.length > 0) && (
@@ -74,8 +82,17 @@ async function GalleryPhotoContent(props: GalleryPhotoProps) {
 
             {details.length > 0 && (
               <div className={`text-sm text-neutral-400 ${item.title ? "mt-2" : ""}`}>
-                {details.map((detail, index) => (
-                  <p key={`${detail}-${index}`}>{detail}</p>
+                {details.map((detail) => (
+                  <p key={detail.label} className="flex items-center gap-2">
+                    <Image
+                      src={detail.icon}
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 shrink-0"
+                    />
+                    <span>{detail.label}</span>
+                  </p>
                 ))}
               </div>
             )}
