@@ -22,9 +22,23 @@ export default function GalleryPhoto(props: GalleryPhotoProps) {
       fallback={
         <div className="flex flex-1 flex-col px-6 pt-12 pb-16">
           <Link
-            className="text-sm text-neutral-400 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
             href="/gallery"
           >
+            <span
+              aria-hidden="true"
+              className="h-4 w-4 bg-current"
+              style={{
+                maskImage: "url(/icons/arrow_left.svg)",
+                maskPosition: "center",
+                maskRepeat: "no-repeat",
+                maskSize: "contain",
+                WebkitMaskImage: "url(/icons/arrow_left.svg)",
+                WebkitMaskPosition: "center",
+                WebkitMaskRepeat: "no-repeat",
+                WebkitMaskSize: "contain",
+              }}
+            />
             Back to gallery
           </Link>
         </div>
@@ -53,9 +67,23 @@ async function GalleryPhotoContent(props: GalleryPhotoProps) {
   return (
     <div className="flex flex-1 flex-col px-6 pt-12 pb-16">
       <Link
-        className="text-sm text-neutral-400 transition-colors hover:text-white"
+        className="inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
         href="/gallery"
       >
+        <span
+          className="h-4 w-4 bg-current"
+          aria-hidden="true"
+          style={{
+            maskImage: "url(/icons/arrow_left.svg)",
+            maskPosition: "center",
+            maskRepeat: "no-repeat",
+            maskSize: "contain",
+            WebkitMaskImage: "url(/icons/arrow_left.svg)",
+            WebkitMaskPosition: "center",
+            WebkitMaskRepeat: "no-repeat",
+            WebkitMaskSize: "contain",
+          }}
+        />
         Back to gallery
       </Link>
 
@@ -65,10 +93,10 @@ async function GalleryPhotoContent(props: GalleryPhotoProps) {
           style={{ width: "auto", height: "auto" }}
           src={item.src}
           alt={item.title ?? "Photo"}
+          loading="eager"
+          sizes="100vw"
           width={0}
           height={0}
-          sizes="100vw"
-          priority
           unoptimized
         />
 
