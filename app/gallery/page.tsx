@@ -1,11 +1,36 @@
+import { galleryItems } from "@/app/gallery/items";
+import Link from "next/link";
+
 export default function Gallery() {
   return (
-    <div className="flex flex-1 flex-col px-6 pt-12">
+    <div className="flex flex-1 flex-col px-6 pt-12 pb-16">
       <h1 className="text-left font-serif text-4xl font-bold tracking-tight">Gallery</h1>
       <p className="mt-2 text-neutral-300">Some photographs of mine</p>
-      <div className="flex flex-1 items-center justify-center">
-        <p className="text-center text-neutral-300">Check back soon!</p>
-      </div>
+
+      {galleryItems.length === 0 ? (
+        <div className="flex flex-1 items-center justify-center">
+          <p className="text-center text-neutral-300">Check back later!</p>
+        </div>
+      ) : (
+        <div className="mt-10 columns-2 gap-4">
+          {galleryItems.map((item, index) => (
+            <Link
+              className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl bg-white/5 align-top focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              aria-label={item.title ? `Open "${item.title}"` : "Open photo"}
+              key={`${item.src}-${index}`}
+              href={`/gallery/${index + 1}`}
+            >
+              <img
+                src={item.src}
+                alt={item.title ?? "Photo"}
+                className="block h-auto w-full"
+                loading="lazy"
+                decoding="async"
+              />
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
