@@ -31,4 +31,10 @@ export const galleryItems: GalleryItem[] = [
     dateTime: "1 July 2023",
     location: "United Arab Emirates",
   },
+  {
+    src: "/gallery/2026-06-30.jpeg",
+    camera: "iPhone 17",
+    dateTime: "30 June 2026",
+    location: "Marsa Matruh, Egypt",
+  },
 ];
