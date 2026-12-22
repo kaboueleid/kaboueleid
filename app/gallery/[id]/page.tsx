@@ -56,7 +56,7 @@ async function GalleryPhotoContent(props: GalleryPhotoProps) {
         Back to gallery
       </Link>
 
-      <div className="mt-8 flex flex-1 flex-col items-center justify-center">
+      <div className="mt-4 flex flex-1 flex-col items-center">
         <img
           className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
           decoding="async"
