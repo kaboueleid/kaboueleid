@@ -1,4 +1,5 @@
 import { galleryItems } from "@/app/gallery/items";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Gallery() {
@@ -20,12 +21,15 @@ export default function Gallery() {
               key={`${item.src}-${index}`}
               href={`/gallery/${index + 1}`}
             >
-              <img
+              <Image
                 src={item.src}
                 alt={item.title ?? "Photo"}
+                width={0}
+                height={0}
+                sizes="(min-width: 640px) 50vw, 100vw"
                 className="block h-auto w-full"
-                loading="lazy"
-                decoding="async"
+                style={{ width: "100%", height: "auto" }}
+                unoptimized
               />
             </Link>
           ))}
